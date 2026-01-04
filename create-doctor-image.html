@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Doctor Image</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        canvas {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Doctor Image Generator</h1>
+        <p>Click the button below to generate and download the doctor image</p>
+        <canvas id="canvas" width="600" height="700"></canvas>
+        <br>
+        <button onclick="generateAndDownload()">Generate & Download doctor.png</button>
+    </div>
+
+    <script>
+        function generateDoctorImage() {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 600, 700);
+            gradient.addColorStop(0, '#e3f2fd');
+            gradient.addColorStop(1, '#f5f7fa');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 600, 700);
+
+            // Doctor silhouette - Head
+            ctx.fillStyle = '#667eea';
+            ctx.beginPath();
+            ctx.arc(300, 200, 80, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Body (white coat)
+            ctx.fillStyle = 'white';
+            ctx.fillRect(200, 280, 200, 300);
+
+            // Coat collar
+            ctx.fillStyle = '#667eea';
+            ctx.beginPath();
+            ctx.moveTo(250, 280);
+            ctx.lineTo(300, 320);
+            ctx.lineTo(350, 280);
+            ctx.fill();
+
+            // Stethoscope
+            ctx.strokeStyle = '#764ba2';
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            ctx.arc(300, 350, 40, 0, Math.PI);
+            ctx.stroke();
+
+            // Medical cross on coat
+            ctx.fillStyle = '#4a90e2';
+            ctx.fillRect(280, 400, 40, 80);
+            ctx.fillRect(260, 420, 80, 40);
+
+            // Text
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 36px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Dr. Mansoor', 300, 630);
+
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#5a6c7d';
+            ctx.fillText('General Physician', 300, 665);
+        }
+
+        function generateAndDownload() {
+            generateDoctorImage();
+
+            const canvas = document.getElementById('canvas');
+            const link = document.createElement('a');
+            link.download = 'doctor.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            alert('doctor.png has been downloaded! Save it to the photos/ folder.');
+        }
+
+        // Generate on load
+        window.onload = function () {
+            generateDoctorImage();
+        };
+    </script>
+</body>
+
+</html>
